@@ -328,6 +328,7 @@ def generate_poster_tex(kanji_info, colorizer, minimal=False, bold=False, kanji_
   num_cols = 56
 
   known_kanji, typed_kanji, wishlist_kanji = kanji_lists
+  found_kanji = set()
 
   def x(col):
     return cell_size * col - 56
@@ -362,7 +363,7 @@ def generate_poster_tex(kanji_info, colorizer, minimal=False, bold=False, kanji_
     if jlpt_lines and known_kanji is not None:
       if kanji in known_kanji:
         known_kanji_stats[0 if current_jlpt_level is None else current_jlpt_level] += 1
-        known_kanji.remove(kanji)
+        found_kanji.add(kanji)
       jlpt_total[0 if current_jlpt_level is None else current_jlpt_level] += 1
 
     nodes.extend(render_kanji(kanji, info, x(col), y(row), colorizer, minimal, bold, kanji_lists))
@@ -386,8 +387,9 @@ def generate_poster_tex(kanji_info, colorizer, minimal=False, bold=False, kanji_
     for i in reversed(list(range(6))):
       print(f"  JLPT {i}: {known_kanji_stats[i]:4} / {jlpt_total[i]:4} ({int(100 * known_kanji_stats[i] / jlpt_total[i]):3}%)")
     print(f"  Total:  {sum(known_kanji_stats):4} / {sum(jlpt_total):4} ({int(100 * sum(known_kanji_stats) / sum(jlpt_total)):3}%)")
-    if known_kanji != set():
-      print("  Known kanji not found in JLPT levels:", ''.join(sorted(known_kanji)))
+    if found_kanji != known_kanji:
+      diff = known_kanji - found_kanji
+      print("  Known kanji not found in JLPT levels:", ''.join(sorted(diff)))
 
   return '\n'.join(nodes + line_nodes)
 
