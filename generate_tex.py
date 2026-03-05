@@ -389,7 +389,7 @@ def generate_poster_tex(kanji_info, colorizer, minimal=False, bold=False, kanji_
     print(f"  Total:  {sum(known_kanji_stats):4} / {sum(jlpt_total):4} ({int(100 * sum(known_kanji_stats) / sum(jlpt_total)):3}%)")
     if found_kanji != known_kanji:
       diff = known_kanji - found_kanji
-      print("  Known kanji not found in JLPT levels:", ''.join(sorted(diff)))
+      print("Known kanji not found in JLPT levels:", ''.join(sorted(diff)))
 
   return '\n'.join(nodes + line_nodes)
 
@@ -577,6 +577,8 @@ def main():
     with open('data/wishlist_kanji.txt') as f:
       for line in f:
         kanji = line.strip()
+        if kanji == '':
+          continue
         if kanji in wishlist_kanji:
           print("Warning: duplicate wishlist kanji found in wishlist:", kanji)
         if kanji in known_kanji:
