@@ -569,6 +569,11 @@ def main():
           print("Warning: duplicate known kanji found:", kanji)
         known_kanji.add(kanji)
 
+    # compute the total frequency of known kanji
+    total_freq = sum(info.frequency for kanji, info in kanji_info.items() if kanji in known_kanji and info.frequency > 0)
+    print("Total frequency of known kanji: %.2f%%/%.2f%%" % 
+          ((total_freq * 100), 100 * sum(info.frequency for info in kanji_info.values() if info.frequency > 0)))
+
   if args.learning:
     typed_kanji = set()
     with open('data/typed_kanji.txt') as f:
