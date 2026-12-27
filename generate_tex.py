@@ -528,6 +528,10 @@ def main():
 
   args = parser.parse_args()
 
+  if args.jlpt_lines and not args.sort_by == 'jlpt':
+    print("Warning: --jlpt_lines only works when sorting by JLPT level.")
+    raise ValueError("Cannot use --jlpt_lines without --sort_by jlpt")
+
   kanji_info = read_wanikanji()
   merge_with_joyo(kanji_info)
   add_frequency(kanji_info)
